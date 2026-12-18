@@ -1,0 +1,30 @@
+PRE-REGISTERED RULE, zero-shot test on POPANE (written 16 Dec 2026, before any model was trained or scored on this data)
+
+Question: trained with the labels of WESAD only, does StressMAE find stress in new people of another dataset better than the
+random forest, and better than the same network without pre-training?
+
+Data
+- Labels for training: WESAD, 15 people, stress against non-stress (baseline, amusement). No label of POPANE is used for training.
+- Sensors for every method: ECG and EDA (the two that both datasets have). Every recording is normalised per person, without labels.
+- Test task: one score per 5 s window. Stress = stressful speech preparation (marker 209). Non-stress = baseline (-1) and the
+  pictures (108, 308, 309). People of study 2 with the anger speech (208) are not scored.
+- Split by PERSON from the metadata only (seed 42, data_new/popane/people.json). Development: 50 recordings of study 1 and 33 of
+  study 2. Final test: 92 of study 1 and 62 of study 2. Everybody who was in study 1 or 2 is removed from pre-training, also
+  from studies 3-6. Pre-training: unlabelled WESAD + 508 recordings of studies 3-6.
+
+Development. New architectures and settings may be tried freely on WESAD and on the development people. Every try is written to
+results/zs/dev_log.txt, also the bad ones. The same number of settings is offered to the forest, and the forest may also use a
+60 s context. Nothing may be chosen with the final test people.
+
+Final test: opened ONCE, with one chosen setting per method.
+PRIMARY METRIC: AUROC per recording (stress against non-stress windows), mean within each study, then the mean of the two studies.
+Reason: study 1 has the order baseline, speech, pictures and study 2 baseline, pictures, speech, so a model that only knows the
+time in the session cannot do well in both.
+- CLEAR WIN: StressMAE > forest and the 95% bootstrap interval of the difference (over people) is above 0.
+- HIGHER, NOT CLEAR: StressMAE > forest but the interval contains 0. - Otherwise: NO WIN.
+The same three words are used for StressMAE against the network without pre-training.
+Always reported: both studies alone, macro F1 and balanced accuracy at threshold 0.5, logistic regression, a "time in the session
+only" model, and the number of people better and worse.
+
+Known limits: studies 1-6 come from one laboratory, so pre-training has seen the devices of the test studies (with other people);
+the EDA site differs (finger in POPANE, chest in WESAD); the test stress is silent speech preparation, and only 30 s long in study 1.

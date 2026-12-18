@@ -1,0 +1,7 @@
+508 recordings, 14662 blocks, 271516 parameters
+08:20:41 epoch 1/25 loss [0.348, 0.383, 0.319] (total, heart, skin) 91 s
+08:27:05 epoch 5/25 loss [0.283, 0.345, 0.258] (total, heart, skin) 93 s
+08:36:18 epoch 10/25 loss [0.261, 0.324, 0.236] (total, heart, skin) 116 s
+08:45:39 epoch 15/25 loss [0.252, 0.317, 0.224] (total, heart, skin) 115 s
+08:58:20 epoch 20/25 loss [0.25, 0.314, 0.224] (total, heart, skin) 165 s
+13:10:09 epoch 25/25 loss [0.248, 0.314, 0.22] (total, heart, skin) 102 s

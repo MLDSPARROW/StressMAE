@@ -1,0 +1,5 @@
+# byte-exact copies: their SHA-256 is listed in results/zs/prereg_*.txt
+data_new/popane/people.json -text
+results/zs/dev_log.txt -text
+results/zs/pairs_counts.txt -text
+run_experiments.py -text

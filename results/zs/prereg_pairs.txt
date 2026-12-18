@@ -1,0 +1,46 @@
+RULE for the dataset-to-dataset tests, written 17 Dec 2026 BEFORE any score on these datasets with this model was computed.
+
+Why: the first comparison table mixed different test datasets. Here StressMAE is trained and tested on the SAME dataset pairs as published papers, with
+their windows, labels and scores.
+
+Model: the recipe of the final zero-shot test, unchanged (prereg_zero_shot_final.txt): three pre-trained networks (frozen, linear read-out C 0.001) + one
+linear path on simple body measures (C 0.01), mean of the four, threshold 0.5. New encoders p1, p2, p3 = same recipes and seeds, pre-trained on 508
+unlabelled POPANE recordings ONLY, so no signal of any dataset below is in the pre-training, and no target data is used for training or for any choice.
+Read-outs are fitted on the labels of the source dataset only. Every person is normalised with the person's own whole unlabelled recording.
+Wrist datasets: heart rate from the pulse signal; the peak finder was chosen by agreement with the chest ECG heart rate in WESAD, without stress labels.
+A test window's score = mean of the model's 5 s scores inside it. The model sees up to 2 min around every piece, the papers see only the window.
+
+Pairs and the published number to compare with (main score = the score that paper reports):
+ 1 WESAD > Stress-Predict, 60 s: TimePatch-SSL AUROC 0.864, stress F1 0.507 (all windows together)      [W>SP 60, their own shared windows]
+ 2 WESAD > Stress-Predict, 30 s: TimePatch-SSL AUROC 0.732, stress F1 0.656                              [W>SP 30, their own shared windows]
+ 3 Stress-Predict > WESAD, 60 s: TimePatch-SSL AUROC 0.944, stress F1 0.696                              [SP>W 60]
+ 4 Stress-Predict > WESAD, 30 s: TimePatch-SSL AUROC 0.829, stress F1 0.458                              [SP>W 30]
+ 5 WESAD > Stress-Predict, time log labels: Kwon AUROC 0.564 (theirs trained on WESAD + Nurse)            [W>SP Kwon]
+ 6 Stress-Predict > WESAD, 64 s: Kwon AUROC 0.890 logistic, 0.897 one feature (theirs SP + Nurse)        [SP>W Kwon]
+ 7 WESAD > Campanella: Calza-Metre macro F1 0.768 (mean per person)        8 Campanella > WESAD: 0.719
+ 9 WESAD > AffectiveROAD: 0.591      10 Campanella > AffectiveROAD: 0.668      11 AffectiveROAD > WESAD: 0.459      12 AffectiveROAD > Campanella: 0.604
+13 WESAD > exam sessions (final = stress, midterm 1 = no stress): Behradfar AUROC 0.76, F1 0.63 (all windows together)
+14 WESAD (chest) > SWELL-KW, 60 s, relax film left out: Prajod 2022 macro F1 0.535, Prajod 2024 F1 0.468
+15 WESAD (chest) > SWELL-KW, 15 s, whole sessions: Badici AUROC 0.518 (mean per person)
+16 SWELL-KW > WESAD (chest), 60 s: Prajod 2022 macro F1 0.581, Prajod 2024 0.557
+Where a paper's way of averaging is not clear (14, 16), the mean per person is the main score and the all-windows score is shown too.
+
+Every pair is run ONCE. All pairs are reported, also the bad ones. Higher than the paper's best published number = "higher"; no other words.
+Also computed and kept in the result files: pre-trained part only, no pre-training, logistic regression, random forest, time in the recording only.
+No setting is changed after the first score. If something is technically broken (wrong label timing, empty signal), it may be repaired, and the repair and
+the score before it are written down here.
+
+Known weak points: (a) WESAD was used for many earlier tries in this project, so it is not new to us as a target. (b) In pairs 1-4 the no-stress windows of
+Stress-Predict are only the first 10-14 minutes, so "late in the recording" alone separates the classes; the time-only row shows this. (c) Pair 13: the label
+is the exam day, not measured stress. (d) Our rebuild of Kwon's labels gives a few per cent fewer windows than the paper. (e) AffectiveROAD: right wrist, because the left
+file of drive 2 is split; the thesis does not say which wrist. (f) The papers use other scaling: Prajod uses a known rest part of every person.
+bc859a6278b13ffb04ef40a2be41b336e6f57f3da0c889bfebb553d7d6d56e67 *zp_test.py
+1744abfc58cdc1e422daaecab050b95bf73a674d226d05c0ad1391fc39e423ae *zp_labels.py
+9634dd27a7f7f6db75e78488f08b57dde90c695ac2dd0dd75ad2678b3a08193e *zp_data.py
+50d8470dd30df2f52932dcfe1125f51e228afa60546aff37cc2bc99d35e65a8b *zp_pretrain.py
+d383eb679956b647e52f8f327c9c32e981f84debfb1d965e0b32ddc5eccd9674 *zs3.py
+1e7afb028f7e55bbeaf9c21c0b39df58ffd7e665f5fe7c8ec0a4740a396b6521 *zs4.py
+409674af23a51d92e074fb47fb3755e15e3bbbed88122b347930f02ecb7db713 *zs3_wide.py
+a260e401cca5bc857c0d10e2e3da5ec535c3605dca9b8ca259b8067941a1fb94 *zs3_data.py
+a289b4861cf2d5d16987a62b55d6041ba6229682a94bbc5ccac4ea1377e5b9da *results/zs/pairs_counts.txt
+Thu Dec 17 08:57:15 AUSEDT 2026

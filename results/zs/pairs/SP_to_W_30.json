@@ -1,0 +1,167 @@
+{
+ "pair": "SP>W 30",
+ "time": "17 Dec 2026 13:15",
+ "source_people": 33,
+ "source_labelled_5s": [
+  4200,
+  6174
+ ],
+ "scores": {
+  "StressMAE (main)": {
+   "all_windows": {
+    "auroc": 0.9725928430890309,
+    "macro_f1": 0.8375444547992856,
+    "stress_f1": 0.7957658779576587,
+    "balanced_accuracy": 0.8907556566650271,
+    "accuracy": 0.8482886216466234
+   },
+   "mean_per_person": {
+    "auroc": 0.9324240342766987,
+    "macro_f1": 0.8396066047109415,
+    "stress_f1": 0.8301637819754556,
+    "balanced_accuracy": 0.8906356612571066,
+    "accuracy": 0.8489887972251243
+   },
+   "sd_per_person": {
+    "auroc": 0.16698547683821502,
+    "macro_f1": 0.1819384083869283,
+    "stress_f1": 0.1499350689443272,
+    "balanced_accuracy": 0.12429544827271985,
+    "accuracy": 0.17029033741429225
+   },
+   "people": 15,
+   "windows": 2162,
+   "stress_windows": 642
+  },
+  "StressMAE, pre-trained part only": {
+   "all_windows": {
+    "auroc": 0.9714297425807511,
+    "macro_f1": 0.8204868071328688,
+    "stress_f1": 0.7776427703523694,
+    "balanced_accuracy": 0.878705525495983,
+    "accuracy": 0.8307123034227567
+   },
+   "mean_per_person": {
+    "auroc": 0.9300780042232151,
+    "macro_f1": 0.8220312453152168,
+    "stress_f1": 0.8122243589868692,
+    "balanced_accuracy": 0.8785909800640925,
+    "accuracy": 0.8314416455783956
+   },
+   "sd_per_person": {
+    "auroc": 0.17391196669760992,
+    "macro_f1": 0.18457461185943094,
+    "stress_f1": 0.1526849807887098,
+    "balanced_accuracy": 0.12570609380985684,
+    "accuracy": 0.17264929855243188
+   },
+   "people": 15,
+   "windows": 2162,
+   "stress_windows": 642
+  },
+  "no pre-training (main)": {
+   "all_windows": {
+    "auroc": 0.9791748647319234,
+    "macro_f1": 0.8233467698006318,
+    "stress_f1": 0.781021897810219,
+    "balanced_accuracy": 0.881578947368421,
+    "accuracy": 0.8334875115633672
+   },
+   "mean_per_person": {
+    "auroc": 0.9435624899142588,
+    "macro_f1": 0.823688381810739,
+    "stress_f1": 0.8153979773885472,
+    "balanced_accuracy": 0.8814565772749599,
+    "accuracy": 0.8342251787008518
+   },
+   "sd_per_person": {
+    "auroc": 0.15430447871662414,
+    "macro_f1": 0.1884871187617959,
+    "stress_f1": 0.14830705499764513,
+    "balanced_accuracy": 0.12589193601467127,
+    "accuracy": 0.17397987368958784
+   },
+   "people": 15,
+   "windows": 2162,
+   "stress_windows": 642
+  },
+  "logistic regression": {
+   "all_windows": {
+    "auroc": 0.9740520987047057,
+    "macro_f1": 0.8647762311464438,
+    "stress_f1": 0.8257477243172952,
+    "balanced_accuracy": 0.9086930234464667,
+    "accuracy": 0.876040703052729
+   },
+   "mean_per_person": {
+    "auroc": 0.9391994008256044,
+    "macro_f1": 0.8676721545882501,
+    "stress_f1": 0.8589338149337448,
+    "balanced_accuracy": 0.9086225218633797,
+    "accuracy": 0.8767465315175365
+   },
+   "sd_per_person": {
+    "auroc": 0.14633845156873648,
+    "macro_f1": 0.1749420844295219,
+    "stress_f1": 0.1443916082874169,
+    "balanced_accuracy": 0.12000873174293492,
+    "accuracy": 0.16338513497666113
+   },
+   "people": 15,
+   "windows": 2162,
+   "stress_windows": 642
+  },
+  "random forest": {
+   "all_windows": {
+    "auroc": 0.9689272831611739,
+    "macro_f1": 0.7948384647888332,
+    "stress_f1": 0.7517564402810304,
+    "balanced_accuracy": 0.8605263157894737,
+    "accuracy": 0.8038852913968547
+   },
+   "mean_per_person": {
+    "auroc": 0.9180316799126297,
+    "macro_f1": 0.7924964264147862,
+    "stress_f1": 0.7759382569310367,
+    "balanced_accuracy": 0.8606226318047387,
+    "accuracy": 0.8047284228354984
+   },
+   "sd_per_person": {
+    "auroc": 0.21197914797814,
+    "macro_f1": 0.1694130823371032,
+    "stress_f1": 0.12296204089798218,
+    "balanced_accuracy": 0.11227654441667295,
+    "accuracy": 0.15462525795251741
+   },
+   "people": 15,
+   "windows": 2162,
+   "stress_windows": 642
+  },
+  "time in recording only": {
+   "all_windows": {
+    "auroc": 0.8931423184128545,
+    "macro_f1": 0.7299054820415879,
+    "stress_f1": 0.6034782608695652,
+    "balanced_accuracy": 0.7172886948680112,
+    "accuracy": 0.7890841813135985
+   },
+   "mean_per_person": {
+    "auroc": 0.8927998922341215,
+    "macro_f1": 0.6993848267556818,
+    "stress_f1": 0.5373143196672608,
+    "balanced_accuracy": 0.7146178393349539,
+    "accuracy": 0.7867679954561512
+   },
+   "sd_per_person": {
+    "auroc": 0.11462192658555267,
+    "macro_f1": 0.32141518220595594,
+    "stress_f1": 0.49471764025932274,
+    "balanced_accuracy": 0.3051144639161093,
+    "accuracy": 0.22798082807356604
+   },
+   "people": 15,
+   "windows": 2162,
+   "stress_windows": 642
+  }
+ }
+}

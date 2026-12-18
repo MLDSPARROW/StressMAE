@@ -1,0 +1,14 @@
+sp60          people 33 (both classes 33), windows 1616 (662/954) | paper: 1616 (662/954)
+sp30          people 33 (both classes 33), windows 3382 (1369/2013) | paper: 3382 (1369/2013)
+wesad60       people 15 (both classes 15), windows 1060 (745/315) | paper: 1060 (746/314), their shared file 1083 (762/321)
+wesad30       people 15 (both classes 15), windows 2162 (1520/642) | paper: 2188 (1532/656)
+spkwon        people 35 (both classes 35), windows 2590 (1680/910) | paper: 2846 (1894/952)
+wesadkwon     people 15 (both classes 15), windows 1130 (843/287) | paper: 1133 (846/287)
+campanella45  people 29 (both classes 29), windows 5209 (1682/3527) | paper: -
+wesad45       people 15 (both classes 15), windows 2385 (1541/844) | paper: -
+affective45   people 13 (both classes 12), windows 4042 (2250/1792) | paper: -
+swell60       people 0 (both classes 0), windows 0 (0/0) | paper: -
+swell15       people 0 (both classes 0), windows 0 (0/0) | paper: 21574 (8405/13169), 22 people
+wesad60ecg    people 15 (both classes 15), windows 513 (361/152) | paper: -
+exam60        people 10 (both classes 10), windows 5360 (1957/3403) | paper: -
+match quality of the placed windows: lowest 0.69 median 0.993

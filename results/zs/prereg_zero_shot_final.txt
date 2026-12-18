@@ -1,0 +1,32 @@
+FINAL CHOICES for the one-time zero-shot test, written 17 Dec 2026 04:46 BEFORE any final test recording was scored.
+The rule in prereg_zero_shot.txt is unchanged (metric, study means, bootstrap over people, the words CLEAR WIN / HIGHER, NOT CLEAR / NO WIN).
+
+One setting per method, chosen only with the 83 development recordings (all tries: dev_log.txt, more than 100 rows):
+- StressMAE (main): mean of the scores of three pre-trained networks (b1, c1, c2; heart + skin tokens, 2 min context; frozen; linear read-out on WESAD
+  labels, representation averaged over 5/30/60/120 s) and of one linear path on simple body measures over 5-120 s. Development AUROC 0.928.
+- Same without pre-training (main): the same, with three random networks. 0.922.
+- Random forest: 300 trees, leaf 50, the same heart rate + skin inputs over 5-120 s, smoothed scores. 0.911 (best forest trained on the WESAD labels).
+- Logistic regression: the same inputs, smoothed scores. 0.925.   - Time in the session only. 0.814.
+Main questions: StressMAE (main) against the random forest, and against the same without pre-training.
+Declared extra comparisons, always reported, also if bad: forest without smoothing; forest on the first input (0.891); forest taught by logistic
+regression on the unlabelled people (0.917; not the main forest, because StressMAE does not get such teacher labels); logistic regression; and the
+pre-trained part only (0.924) against the forest, the networks without pre-training (0.907) and logistic regression.
+
+Known weak points before opening: on the development people StressMAE is level with logistic regression (+0.003) and the gain from pre-training is
+not clear in the main model (+0.006, interval contains 0), only in the pre-trained part alone (+0.017). Many tries were made on the development people,
+so the final differences are expected to be smaller. The input change (continuous heart rate) helped every method.
+After this test the 154 recordings are used up: no new version may be chosen or claimed with them.
+
+SHA-256
+357ab43c1bbf5bb89ca6cea36a05a3cc1efe255fc1874d6ab7e5ef4c085317a2 *zs_final.py
+91a5bad7a8d4f522b94ee70655e9d1f829e8b1c4e6e2baddf6730643bc63f856 *zs.py
+d383eb679956b647e52f8f327c9c32e981f84debfb1d965e0b32ddc5eccd9674 *zs3.py
+1e7afb028f7e55bbeaf9c21c0b39df58ffd7e665f5fe7c8ec0a4740a396b6521 *zs4.py
+409674af23a51d92e074fb47fb3755e15e3bbbed88122b347930f02ecb7db713 *zs3_wide.py
+a260e401cca5bc857c0d10e2e3da5ec535c3605dca9b8ca259b8067941a1fb94 *zs3_data.py
+f01b5d6f95633df30c2b00f07274439068fd0110c6cae9753ae9defbb35e7df1 *run_experiments.py
+2eefb425b99ade752c667a3c309208664852472aad166b3bc15db49834b5bc8c *data_new/popane/people.json
+e1571e0be67e56b5132e22b99e5eee7be9d2c9b3d80f5329f915f9d99fe3338e *results/zs/sm2_b1.pt
+1467696cd122d1997535cf545258299f1b75d69fc28c55110a56b35f90e814e9 *results/zs/sm3_c1.pt
+bf5beefa8083fc85915bee6d2cae2610559cbe40959502479187e1e419a2e5e0 *results/zs/sm3_c2.pt
+60c093cb9e99014e6eb1898c358af924df445222570ce48f4ac568a7aa1e44db *results/zs/dev_log.txt

@@ -1,0 +1,24 @@
+
+W>S: 15 people -> 24 people, 2415 windows (83 s)
+  StressMAE (main)                   all windows: AUROC 0.434 macro F1 0.377 stress F1 0.283 bal.acc 0.451 | per person: AUROC 0.416 macro F1 0.376
+  StressMAE, pre-trained part only   all windows: AUROC 0.432 macro F1 0.378 stress F1 0.280 bal.acc 0.455 | per person: AUROC 0.417 macro F1 0.380
+  no pre-training (main)             all windows: AUROC 0.476 macro F1 0.385 stress F1 0.287 bal.acc 0.462 | per person: AUROC 0.456 macro F1 0.383
+  logistic regression                all windows: AUROC 0.446 macro F1 0.393 stress F1 0.309 bal.acc 0.461 | per person: AUROC 0.423 macro F1 0.392
+  random forest                      all windows: AUROC 0.478 macro F1 0.370 stress F1 0.264 bal.acc 0.450 | per person: AUROC 0.456 macro F1 0.371
+  time in recording only             all windows: AUROC 0.991 macro F1 0.907 stress F1 0.920 bal.acc 0.925 | per person: AUROC 1.000 macro F1 0.912
+
+W>S 15: 15 people -> 24 people, 24101 windows (85 s)
+  StressMAE (main)                   all windows: AUROC 0.404 macro F1 0.367 stress F1 0.281 bal.acc 0.441 | per person: AUROC 0.384 macro F1 0.361
+  StressMAE, pre-trained part only   all windows: AUROC 0.404 macro F1 0.364 stress F1 0.270 bal.acc 0.443 | per person: AUROC 0.385 macro F1 0.358
+  no pre-training (main)             all windows: AUROC 0.446 macro F1 0.375 stress F1 0.287 bal.acc 0.451 | per person: AUROC 0.422 macro F1 0.367
+  logistic regression                all windows: AUROC 0.418 macro F1 0.382 stress F1 0.318 bal.acc 0.443 | per person: AUROC 0.396 macro F1 0.375
+  random forest                      all windows: AUROC 0.452 macro F1 0.358 stress F1 0.268 bal.acc 0.432 | per person: AUROC 0.428 macro F1 0.352
+  time in recording only             all windows: AUROC 0.985 macro F1 0.869 stress F1 0.885 bal.acc 0.896 | per person: AUROC 1.000 macro F1 0.860
+
+S>W: 24 people -> 15 people, 513 windows (95 s)
+  StressMAE (main)                   all windows: AUROC 0.120 macro F1 0.232 stress F1 0.060 bal.acc 0.215 | per person: AUROC 0.174 macro F1 0.214
+  StressMAE, pre-trained part only   all windows: AUROC 0.114 macro F1 0.232 stress F1 0.056 bal.acc 0.215 | per person: AUROC 0.164 macro F1 0.216
+  no pre-training (main)             all windows: AUROC 0.147 macro F1 0.254 stress F1 0.068 bal.acc 0.238 | per person: AUROC 0.235 macro F1 0.238
+  logistic regression                all windows: AUROC 0.194 macro F1 0.289 stress F1 0.143 bal.acc 0.282 | per person: AUROC 0.246 macro F1 0.285
+  random forest                      all windows: AUROC 0.352 macro F1 0.346 stress F1 0.201 bal.acc 0.345 | per person: AUROC 0.340 macro F1 0.330
+  time in recording only             all windows: AUROC 0.900 macro F1 0.734 stress F1 0.607 bal.acc 0.720 | per person: AUROC 0.899 macro F1 0.699

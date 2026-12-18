@@ -1,0 +1,25 @@
+final {'S1_': 92, 'S2_': 62} 
+AUROC / macro F1 / balanced accuracy
+StressMAE (main)                             both 0.942/0.752/0.864 | study 1 0.944/0.645/0.868 | study 2 0.939/0.858/0.861
+StressMAE, pre-trained part only             both 0.938/0.753/0.856 | study 1 0.933/0.648/0.852 | study 2 0.943/0.859/0.859
+no pre-training (main)                       both 0.938/0.751/0.859 | study 1 0.924/0.625/0.836 | study 2 0.953/0.877/0.883
+no pre-training, network only                both 0.923/0.735/0.824 | study 1 0.890/0.595/0.764 | study 2 0.956/0.875/0.883
+random forest                                both 0.926/0.721/0.831 | study 1 0.906/0.595/0.805 | study 2 0.946/0.848/0.856
+random forest, no smoothing                  both 0.926/0.720/0.831 | study 1 0.909/0.596/0.809 | study 2 0.942/0.843/0.852
+random forest, first input                   both 0.916/0.711/0.822 | study 1 0.898/0.595/0.804 | study 2 0.934/0.828/0.840
+random forest taught by logistic regression  both 0.931/0.739/0.860 | study 1 0.940/0.635/0.871 | study 2 0.922/0.843/0.849
+logistic regression                          both 0.941/0.738/0.869 | study 1 0.955/0.628/0.881 | study 2 0.926/0.847/0.856
+time in session only                         both 0.810/0.642/0.786 | study 1 0.620/0.454/0.683 | study 2 1.000/0.831/0.890
+
+MAIN
+StressMAE (main) vs random forest: +0.016 [+0.005, +0.027], better 82, worse 47, study 1 +0.038, study 2 -0.007 -> CLEAR WIN
+StressMAE (main) vs no pre-training (main): +0.003 [-0.004, +0.011], better 56, worse 62, study 1 +0.020, study 2 -0.014 -> HIGHER, NOT CLEAR
+
+ALSO DECLARED BEFORE
+StressMAE (main) vs random forest, no smoothing: +0.016 [+0.006, +0.027], better 79, worse 52, study 1 +0.035, study 2 -0.003 -> CLEAR WIN
+StressMAE (main) vs random forest, first input: +0.026 [+0.012, +0.040], better 96, worse 44, study 1 +0.046, study 2 +0.006 -> CLEAR WIN
+StressMAE (main) vs random forest taught by logistic regression: +0.011 [+0.004, +0.017], better 86, worse 40, study 1 +0.004, study 2 +0.018 -> CLEAR WIN
+StressMAE (main) vs logistic regression: +0.001 [-0.004, +0.006], better 45, worse 78, study 1 -0.011, study 2 +0.013 -> HIGHER, NOT CLEAR
+StressMAE, pre-trained part only vs random forest: +0.012 [+0.001, +0.023], better 74, worse 61, study 1 +0.027, study 2 -0.003 -> CLEAR WIN
+StressMAE, pre-trained part only vs no pre-training, network only: +0.015 [+0.005, +0.025], better 76, worse 51, study 1 +0.043, study 2 -0.013 -> CLEAR WIN
+StressMAE, pre-trained part only vs logistic regression: -0.003 [-0.010, +0.005], better 41, worse 90, study 1 -0.022, study 2 +0.017 -> NO WIN

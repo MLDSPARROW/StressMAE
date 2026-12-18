@@ -1,0 +1,233 @@
+
+##### 16 Dec 12:53 DEVELOPMENT people only, 83 recordings, models: ['forest'], encoder: v1. AUROC / macro F1 / balanced accuracy
+time in session only               both 0.814/0.659/0.794 | study 1 0.628/0.451/0.672 | study 2 1.000/0.868/0.917 
+forest, 5 s leaf2                  both 0.845/0.670/0.780 | study 1 0.807/0.551/0.761 | study 2 0.883/0.789/0.800 
+forest, 5 s leaf10                 both 0.851/0.665/0.780 | study 1 0.817/0.541/0.755 | study 2 0.884/0.788/0.804 
+forest, 60 s leaf2                 both 0.890/0.729/0.827 | study 1 0.862/0.622/0.811 | study 2 0.918/0.835/0.842 
+forest, 60 s leaf10                both 0.891/0.717/0.825 | study 1 0.864/0.602/0.804 | study 2 0.919/0.832/0.846 
+
+##### 16 Dec 12:55 DEVELOPMENT people only, 83 recordings, models: ['logistic'], encoder: v1. AUROC / macro F1 / balanced accuracy
+logistic regression, 5 s C0.01     both 0.869/0.685/0.796 | study 1 0.859/0.580/0.793 | study 2 0.879/0.790/0.799 
+logistic regression, 5 s C1        both 0.861/0.673/0.783 | study 1 0.858/0.587/0.800 | study 2 0.864/0.760/0.765 
+logistic regression, 60 s C0.01    both 0.908/0.723/0.844 | study 1 0.902/0.616/0.845 | study 2 0.914/0.830/0.843 
+logistic regression, 60 s C1       both 0.893/0.721/0.786 | study 1 0.865/0.646/0.785 | study 2 0.921/0.796/0.788 
+
+##### 16 Dec 23:36 DEVELOPMENT people only, 83 recordings, models: ['net'], encoder: v0. AUROC / macro F1 / balanced accuracy
+StressMAE v0, fine-tune            both 0.838/0.589/0.658 | study 1 0.748/0.540/0.653 | study 2 0.929/0.639/0.663 | WESAD val AUROC 0.968, 9 min
+StressMAE v0, fine-tune SN         both 0.843/0.661/0.778 | study 1 0.769/0.498/0.706 | study 2 0.917/0.824/0.850 | WESAD val AUROC 0.965, 15 min
+StressMAE v0, frozen               both 0.840/0.654/0.748 | study 1 0.762/0.499/0.683 | study 2 0.917/0.808/0.812 | WESAD val AUROC 0.958, 12 min
+StressMAE v0, frozen SN            both 0.847/0.659/0.782 | study 1 0.806/0.514/0.732 | study 2 0.889/0.805/0.832 | WESAD val AUROC 0.948, 7 min
+
+##### 17 Dec 00:19 DEVELOPMENT people only, 83 recordings, models: ['scratch'], encoder: v0. AUROC / macro F1 / balanced accuracy
+no pre-training, lr 1e-4           both 0.811/0.623/0.715 | study 1 0.700/0.450/0.616 | study 2 0.923/0.795/0.814 | WESAD val AUROC 0.957, 11 min
+no pre-training, lr 1e-4 SN        both 0.813/0.603/0.736 | study 1 0.705/0.404/0.621 | study 2 0.921/0.803/0.852 | WESAD val AUROC 0.954, 15 min
+no pre-training, lr 3e-4           both 0.832/0.544/0.634 | study 1 0.742/0.489/0.627 | study 2 0.922/0.599/0.642 | WESAD val AUROC 0.965, 16 min
+no pre-training, lr 3e-4 SN        both 0.832/0.596/0.743 | study 1 0.741/0.400/0.643 | study 2 0.923/0.792/0.843 | WESAD val AUROC 0.950, 15 min
+
+##### 17 Dec 02:11 DEVELOPMENT people only, 83 recordings: logistic regression on the FROZEN representation (per person z-score, 60 s context). AUROC / macro F1 / balanced accuracy
+StressMAE v0, linear, C0.0001                        both 0.853/0.697/0.782 | study 1 0.787/0.561/0.724 | study 2 0.920/0.833/0.840
+StressMAE v0, linear, C0.001                         both 0.859/0.703/0.780 | study 1 0.808/0.597/0.747 | study 2 0.910/0.810/0.813
+StressMAE v0, linear, C0.01                          both 0.842/0.691/0.759 | study 1 0.785/0.591/0.724 | study 2 0.899/0.792/0.795
+StressMAE v0 + 24 features, linear, C0.0001          both 0.866/0.706/0.791 | study 1 0.811/0.576/0.741 | study 2 0.922/0.837/0.841
+StressMAE v0 + 24 features, linear, C0.001           both 0.873/0.719/0.804 | study 1 0.830/0.608/0.775 | study 2 0.915/0.830/0.833
+StressMAE v0 + 24 features, linear, C0.01            both 0.858/0.709/0.784 | study 1 0.805/0.594/0.743 | study 2 0.910/0.824/0.825
+random network, linear, C0.0001                      both 0.815/0.651/0.751 | study 1 0.705/0.455/0.630 | study 2 0.924/0.846/0.871
+random network, linear, C0.001                       both 0.827/0.661/0.761 | study 1 0.733/0.475/0.656 | study 2 0.922/0.847/0.866
+random network, linear, C0.01                        both 0.810/0.677/0.750 | study 1 0.699/0.497/0.634 | study 2 0.920/0.856/0.866
+random network + 24 features, linear, C0.0001        both 0.840/0.670/0.774 | study 1 0.755/0.484/0.671 | study 2 0.926/0.856/0.877
+random network + 24 features, linear, C0.001         both 0.856/0.689/0.793 | study 1 0.788/0.528/0.718 | study 2 0.925/0.851/0.868
+random network + 24 features, linear, C0.01          both 0.848/0.704/0.788 | study 1 0.770/0.554/0.711 | study 2 0.927/0.854/0.865
+
+##### 17 Dec exploration: simple models on the continuous heart rate + skin signals (zs3 inputs), dev people only. AUROC / macro F1 / balanced accuracy
+new signals, context (5,), LR C0.01                          both 0.885/0.691/0.804 | study 1 0.895 | study 2 0.876
+new signals, context (5,), LR C1                             both 0.887/0.691/0.806 | study 1 0.900 | study 2 0.875
+new signals, context (5,), RF leaf10                         both 0.869/0.668/0.782 | study 1 0.853 | study 2 0.885
+new signals, context (5,), RF leaf50                         both 0.873/0.669/0.784 | study 1 0.856 | study 2 0.890
+new signals, context (30,), LR C0.01                         both 0.911/0.719/0.833 | study 1 0.937 | study 2 0.884
+new signals, context (30,), LR C1                            both 0.909/0.723/0.836 | study 1 0.935 | study 2 0.884
+new signals, context (30,), RF leaf10                        both 0.895/0.712/0.810 | study 1 0.887 | study 2 0.903
+new signals, context (30,), RF leaf50                        both 0.898/0.705/0.810 | study 1 0.892 | study 2 0.903
+new signals, context (5, 30), LR C0.01                       both 0.909/0.717/0.830 | study 1 0.934 | study 2 0.885
+new signals, context (5, 30), LR C1                          both 0.905/0.721/0.834 | study 1 0.932 | study 2 0.878
+new signals, context (5, 30), RF leaf10                      both 0.890/0.706/0.809 | study 1 0.877 | study 2 0.903
+new signals, context (5, 30), RF leaf50                      both 0.897/0.701/0.808 | study 1 0.887 | study 2 0.907
+new signals, context (5, 30, 60), LR C0.01                   both 0.915/0.732/0.844 | study 1 0.936 | study 2 0.894
+new signals, context (5, 30, 60), LR C1                      both 0.908/0.720/0.830 | study 1 0.924 | study 2 0.891
+new signals, context (5, 30, 60), RF leaf10                  both 0.903/0.731/0.829 | study 1 0.890 | study 2 0.917
+new signals, context (5, 30, 60), RF leaf50                  both 0.904/0.726/0.829 | study 1 0.891 | study 2 0.917
+new signals, context (5, 30, 60, 120), LR C0.01              both 0.924/0.729/0.844 | study 1 0.931 | study 2 0.917
+new signals, context (5, 30, 60, 120), LR C1                 both 0.923/0.719/0.838 | study 1 0.932 | study 2 0.915
+new signals, context (5, 30, 60, 120), RF leaf10             both 0.902/0.720/0.821 | study 1 0.872 | study 2 0.931
+new signals, context (5, 30, 60, 120), RF leaf50             both 0.908/0.723/0.827 | study 1 0.882 | study 2 0.933
+new signals (5,30,60) + 24 features 60 s, LR C0.01           both 0.913/0.734/0.847 | study 1 0.921 | study 2 0.906
+new signals (5,30,60) + 24 features 60 s, RF leaf10          both 0.895/0.725/0.829 | study 1 0.870 | study 2 0.920
+SM2 none:96,3,24 tuned lr0.0003 mix0.5 drift0.5 drop0.15 ep12 x5 both 0.867/0.698/0.804 | study 1 0.832/0.579/0.772 | study 2 0.902/0.817/0.836 | WESAD val 0.977, 8 min
+
+##### 17 Dec tools for the simple models (new inputs, 5-120 s), dev people only: smoothing and teacher labels on unlabelled people
+LR new signals 5-120 s                               both 0.924/0.729/0.844 | study 1 0.931/0.628/0.854 | study 2 0.917/0.830/0.835 
+LR new signals 5-120 s + smoothing 0.8               both 0.924/0.733/0.847 | study 1 0.929/0.631/0.854 | study 2 0.919/0.835/0.840 
+LR new signals 5-120 s + smoothing 0.9               both 0.924/0.736/0.847 | study 1 0.927/0.631/0.849 | study 2 0.921/0.841/0.845 
+LR new signals 5-120 s + smoothing 0.95              both 0.925/0.739/0.850 | study 1 0.926/0.634/0.851 | study 2 0.924/0.845/0.849 
+RF new signals 5-120 s                               both 0.908/0.723/0.827 | study 1 0.882/0.601/0.799 | study 2 0.933/0.844/0.855 
+RF new signals 5-120 s + smoothing 0.8               both 0.910/0.727/0.831 | study 1 0.883/0.602/0.800 | study 2 0.937/0.851/0.863 
+RF new signals 5-120 s + smoothing 0.9               both 0.911/0.728/0.832 | study 1 0.882/0.605/0.801 | study 2 0.940/0.851/0.864 
+RF student of LR teacher                             both 0.917/0.735/0.847 | study 1 0.917/0.639/0.857 | study 2 0.917/0.830/0.837 
+RF student of RF teacher                             both 0.903/0.719/0.822 | study 1 0.873/0.600/0.796 | study 2 0.933/0.838/0.849 
+
+##### 17 Dec 03:12 DEV people, new architecture b1 (96, 3, 24): logistic regression on the frozen representation. AUROC / macro F1 / balanced accuracy
+SM2 b1, linear C0.0001                               both 0.900/0.740/0.821 | study 1 0.859/0.630/0.800 | study 2 0.941/0.850/0.842 
+SM2 b1, linear C0.001                                both 0.908/0.747/0.828 | study 1 0.877/0.650/0.819 | study 2 0.939/0.843/0.837 
+
+##### 17 Dec 03:13 DEV people, two paths (simple measures + frozen representation of b1), linear read-out. AUROC / macro F1 / balanced accuracy
+SM2 b1, linear C0.01                                 both 0.905/0.744/0.824 | study 1 0.872/0.655/0.822 | study 2 0.937/0.834/0.826 
+SM2 random network b1, linear C0.0001                both 0.875/0.708/0.811 | study 1 0.805/0.539/0.733 | study 2 0.944/0.877/0.888 
+SM2 random network b1, linear C0.001                 both 0.887/0.719/0.813 | study 1 0.827/0.579/0.760 | study 2 0.948/0.859/0.866 
+b1 representation pooled (5,) C0.001                 both 0.908/0.747/0.828 | study 1 0.877/0.650/0.819 | study 2 0.939/0.843/0.837 
+SM2 random network b1, linear C0.01                  both 0.878/0.719/0.799 | study 1 0.808/0.584/0.743 | study 2 0.947/0.854/0.855 
+b1 two paths, pooled (5,) alpha0.1 C0.01             both 0.924/0.733/0.846 | study 1 0.929/0.632/0.855 | study 2 0.919/0.833/0.837 
+b1 two paths, pooled (5,) alpha0.2 C0.01             both 0.924/0.737/0.847 | study 1 0.925/0.638/0.855 | study 2 0.924/0.836/0.838 
+b1 two paths, pooled (5,) alpha0.4 C0.01             both 0.925/0.744/0.848 | study 1 0.918/0.648/0.855 | study 2 0.933/0.840/0.841 
+b1 representation pooled (5, 60) C0.001              both 0.911/0.754/0.844 | study 1 0.877/0.650/0.836 | study 2 0.945/0.858/0.853 
+b1 two paths, pooled (5, 60) alpha0.1 C0.01          both 0.925/0.733/0.845 | study 1 0.929/0.632/0.853 | study 2 0.921/0.834/0.837 
+b1 two paths, pooled (5, 60) alpha0.2 C0.01          both 0.926/0.740/0.849 | study 1 0.925/0.640/0.857 | study 2 0.928/0.840/0.841 
+b1 two paths, pooled (5, 60) alpha0.4 C0.01          both 0.927/0.746/0.849 | study 1 0.918/0.645/0.851 | study 2 0.937/0.848/0.847 
+b1 representation pooled (5, 30, 60, 120) C0.001     both 0.909/0.752/0.846 | study 1 0.868/0.638/0.829 | study 2 0.950/0.867/0.863 
+b1 two paths, pooled (5, 30, 60, 120) alpha0.1 C0.01 both 0.926/0.734/0.846 | study 1 0.929/0.632/0.853 | study 2 0.922/0.836/0.839 
+b1 two paths, pooled (5, 30, 60, 120) alpha0.2 C0.01 both 0.928/0.739/0.846 | study 1 0.925/0.633/0.846 | study 2 0.931/0.844/0.845 
+b1 two paths, pooled (5, 30, 60, 120) alpha0.4 C0.01 both 0.928/0.740/0.843 | study 1 0.916/0.628/0.834 | study 2 0.941/0.852/0.852 
+random representation pooled (5,) C0.001             both 0.887/0.719/0.813 | study 1 0.827/0.579/0.760 | study 2 0.948/0.859/0.866 
+random two paths, pooled (5,) alpha0.1 C0.01         both 0.926/0.730/0.843 | study 1 0.927/0.626/0.846 | study 2 0.924/0.833/0.839 
+random two paths, pooled (5,) alpha0.2 C0.01         both 0.926/0.731/0.843 | study 1 0.922/0.625/0.844 | study 2 0.929/0.836/0.843 
+random two paths, pooled (5,) alpha0.4 C0.01         both 0.924/0.732/0.844 | study 1 0.915/0.627/0.844 | study 2 0.934/0.837/0.844 
+random representation pooled (5, 60) C0.001          both 0.887/0.719/0.813 | study 1 0.823/0.575/0.757 | study 2 0.952/0.864/0.870 
+random two paths, pooled (5, 60) alpha0.1 C0.01      both 0.925/0.731/0.844 | study 1 0.927/0.628/0.848 | study 2 0.924/0.833/0.839 
+random two paths, pooled (5, 60) alpha0.2 C0.01      both 0.926/0.731/0.844 | study 1 0.921/0.626/0.844 | study 2 0.931/0.836/0.844 
+random two paths, pooled (5, 60) alpha0.4 C0.01      both 0.925/0.735/0.847 | study 1 0.914/0.629/0.846 | study 2 0.937/0.842/0.848 
+random representation pooled (5, 30, 60, 120) C0.001 both 0.885/0.716/0.809 | study 1 0.817/0.570/0.751 | study 2 0.953/0.861/0.867 
+random two paths, pooled (5, 30, 60, 120) alpha0.1 C0.01 both 0.926/0.731/0.844 | study 1 0.926/0.629/0.848 | study 2 0.925/0.834/0.839 
+random two paths, pooled (5, 30, 60, 120) alpha0.2 C0.01 both 0.926/0.731/0.844 | study 1 0.921/0.625/0.844 | study 2 0.932/0.837/0.843 
+random two paths, pooled (5, 30, 60, 120) alpha0.4 C0.01 both 0.926/0.737/0.849 | study 1 0.914/0.631/0.847 | study 2 0.939/0.844/0.851 
+
+##### 17 Dec 03:14 DEV people, separate read-outs per sensor and path, scores averaged (b1). AUROC / macro F1 / balanced accuracy
+simple: heart only                                   both 0.867/0.674/0.803 | study 1 0.912/0.600/0.841 | study 2 0.823/0.748/0.765 
+simple: skin only                                    both 0.888/0.649/0.793 | study 1 0.899/0.521/0.774 | study 2 0.877/0.777/0.812 
+simple: heart + skin averaged                        both 0.925/0.716/0.842 | study 1 0.931/0.607/0.847 | study 2 0.919/0.825/0.838 
+b1 plain: heart token                                both 0.902/0.737/0.824 | study 1 0.892/0.650/0.830 | study 2 0.912/0.824/0.818 
+b1 plain: skin token                                 both 0.886/0.736/0.829 | study 1 0.832/0.594/0.781 | study 2 0.940/0.877/0.877 
+b1 plain: heart + skin averaged                      both 0.914/0.749/0.831 | study 1 0.881/0.645/0.817 | study 2 0.946/0.853/0.845 
+b1 plain: representation + simple averaged           both 0.924/0.746/0.849 | study 1 0.915/0.651/0.857 | study 2 0.933/0.841/0.841 
+b1 plain: rep + simple heart + simple skin averaged  both 0.926/0.740/0.854 | study 1 0.919/0.638/0.860 | study 2 0.934/0.843/0.848 
+b1 pooled: heart token                               both 0.911/0.744/0.840 | study 1 0.884/0.631/0.826 | study 2 0.937/0.857/0.855 
+b1 pooled: skin token                                both 0.884/0.732/0.823 | study 1 0.821/0.573/0.755 | study 2 0.948/0.890/0.892 
+b1 pooled: heart + skin averaged                     both 0.913/0.750/0.844 | study 1 0.868/0.623/0.813 | study 2 0.958/0.877/0.874 
+b1 pooled: representation + simple averaged          both 0.924/0.749/0.854 | study 1 0.911/0.645/0.854 | study 2 0.937/0.853/0.853 
+b1 pooled: rep + simple heart + simple skin averaged both 0.927/0.743/0.858 | study 1 0.916/0.629/0.855 | study 2 0.938/0.857/0.861 
+random plain: heart token                            both 0.891/0.725/0.818 | study 1 0.836/0.585/0.767 | study 2 0.946/0.865/0.870 
+random plain: skin token                             both 0.870/0.704/0.799 | study 1 0.798/0.553/0.735 | study 2 0.942/0.856/0.864 
+random plain: heart + skin averaged                  both 0.885/0.717/0.810 | study 1 0.822/0.571/0.751 | study 2 0.948/0.862/0.870 
+random plain: representation + simple averaged       both 0.923/0.743/0.853 | study 1 0.904/0.639/0.852 | study 2 0.941/0.848/0.854 
+random plain: rep + simple heart + simple skin averaged both 0.925/0.732/0.852 | study 1 0.909/0.617/0.847 | study 2 0.941/0.847/0.858 
+random pooled: heart token                           both 0.897/0.725/0.822 | study 1 0.838/0.582/0.770 | study 2 0.956/0.868/0.874 
+random pooled: skin token                            both 0.861/0.700/0.793 | study 1 0.777/0.539/0.719 | study 2 0.944/0.861/0.868 
+random pooled: heart + skin averaged                 both 0.881/0.712/0.807 | study 1 0.811/0.562/0.745 | study 2 0.952/0.862/0.869 
+random pooled: representation + simple averaged      both 0.922/0.744/0.854 | study 1 0.900/0.636/0.851 | study 2 0.944/0.852/0.857 
+random pooled: rep + simple heart + simple skin averaged both 0.924/0.733/0.853 | study 1 0.906/0.618/0.847 | study 2 0.943/0.849/0.859 
+
+##### 17 Dec 03:17 DEV people, simple models on the 7 channels (5-120 s). AUROC / macro F1 / balanced accuracy
+logistic regression 7 channels C0.001                both 0.923/0.721/0.838 | study 1 0.946/0.634/0.858 | study 2 0.900/0.809/0.818 
+logistic regression 7 channels C0.01                 both 0.923/0.732/0.836 | study 1 0.926/0.633/0.839 | study 2 0.920/0.830/0.833 
+logistic regression 7 channels C0.1                  both 0.908/0.727/0.823 | study 1 0.898/0.612/0.801 | study 2 0.918/0.843/0.844 
+forest 7 channels leaf10 features sqrt               both 0.908/0.712/0.821 | study 1 0.901/0.605/0.809 | study 2 0.914/0.820/0.833 
+forest 7 channels leaf50 features sqrt               both 0.908/0.701/0.820 | study 1 0.903/0.586/0.804 | study 2 0.914/0.815/0.835 
+forest 7 channels leaf50 features 0.1                both 0.908/0.698/0.816 | study 1 0.903/0.584/0.801 | study 2 0.912/0.812/0.832 
+forest 7 channels leaf200 features sqrt              both 0.907/0.691/0.822 | study 1 0.904/0.570/0.807 | study 2 0.910/0.812/0.838 
+SM2 b1 tuned lr0.0001 mix0.5 drift0.5 drop0.15 ep12 x5 both 0.882/0.706/0.808 | study 1 0.856/0.603/0.801 | study 2 0.907/0.809/0.815 | WESAD val 0.973, 8 min
+SM2 b1 tuned lr0.0001 mix0.5 drift0.5 drop0.15 ep12 frozen x5 both 0.888/0.721/0.820 | study 1 0.838/0.585/0.782 | study 2 0.938/0.857/0.858 | WESAD val 0.970, 5 min
+SM2 b1 tuned lr0.0003 mix0.5 drift0.5 drop0.15 ep12 x5 both 0.883/0.703/0.808 | study 1 0.861/0.601/0.802 | study 2 0.906/0.805/0.814 | WESAD val 0.973, 6 min
+
+##### 17 Dec 03:45 DEV people, architecture 3 c1 (96, 3, 24): linear read-outs. AUROC / macro F1 / balanced accuracy
+logistic regression, 7 channels 5-120 s              both 0.923/0.732/0.836 | study 1 0.926/0.633/0.839 | study 2 0.920/0.830/0.833 
+SM3 c1 plain C0.001                                  both 0.909/0.726/0.827 | study 1 0.911/0.647/0.847 | study 2 0.906/0.805/0.807 
+SM3 c1 plain C0.0001                                 both 0.905/0.714/0.823 | study 1 0.910/0.626/0.840 | study 2 0.899/0.801/0.806 
+SM3 c1 plain two paths alpha0.3                      both 0.923/0.734/0.836 | study 1 0.922/0.638/0.840 | study 2 0.923/0.830/0.833 
+SM3 c1 plain averaged with simple path               both 0.922/0.738/0.839 | study 1 0.923/0.653/0.853 | study 2 0.920/0.822/0.824 
+SM3 c1 pooled C0.001                                 both 0.922/0.740/0.839 | study 1 0.913/0.643/0.835 | study 2 0.932/0.838/0.843 
+SM3 c1 pooled C0.0001                                both 0.922/0.743/0.845 | study 1 0.914/0.647/0.849 | study 2 0.931/0.838/0.841 
+SM3 c1 pooled two paths alpha0.3                     both 0.923/0.733/0.832 | study 1 0.917/0.633/0.828 | study 2 0.929/0.834/0.837 
+SM3 c1 pooled averaged with simple path              both 0.924/0.736/0.838 | study 1 0.921/0.638/0.838 | study 2 0.927/0.834/0.838 
+SM3 random c1 plain C0.001                           both 0.902/0.723/0.826 | study 1 0.889/0.617/0.810 | study 2 0.916/0.829/0.842 
+SM3 random c1 plain C0.0001                          both 0.906/0.717/0.836 | study 1 0.895/0.601/0.821 | study 2 0.917/0.833/0.850 
+SM3 random c1 plain two paths alpha0.3               both 0.923/0.736/0.837 | study 1 0.916/0.637/0.834 | study 2 0.931/0.835/0.839 
+SM3 random c1 plain averaged with simple path        both 0.923/0.736/0.842 | study 1 0.918/0.634/0.841 | study 2 0.929/0.838/0.844 
+SM3 random c1 pooled C0.001                          both 0.902/0.722/0.830 | study 1 0.885/0.606/0.805 | study 2 0.919/0.838/0.855 
+SM3 random c1 pooled C0.0001                         both 0.906/0.712/0.828 | study 1 0.887/0.581/0.794 | study 2 0.924/0.843/0.862 
+SM3 random c1 pooled two paths alpha0.3              both 0.922/0.734/0.836 | study 1 0.913/0.632/0.830 | study 2 0.932/0.835/0.841 
+SM3 random c1 pooled averaged with simple path       both 0.922/0.735/0.841 | study 1 0.914/0.629/0.834 | study 2 0.930/0.840/0.849 
+
+##### 17 Dec 03:47 DEV people, pooled representations averaged over networks. AUROC / macro F1 / balanced accuracy
+StressMAE b1+c1                                      both 0.921/0.757/0.849 | study 1 0.897/0.654/0.842 | study 2 0.945/0.859/0.856 
+StressMAE b1+c1 + simple path                        both 0.926/0.752/0.854 | study 1 0.915/0.653/0.857 | study 2 0.938/0.850/0.850 
+random nets b+c (2)                                  both 0.901/0.730/0.834 | study 1 0.857/0.601/0.797 | study 2 0.944/0.859/0.870 
+random nets b+c (6)                                  both 0.902/0.739/0.826 | study 1 0.849/0.606/0.772 | study 2 0.954/0.871/0.879 
+random nets b+c (2) + simple path                    both 0.923/0.743/0.852 | study 1 0.902/0.630/0.840 | study 2 0.944/0.856/0.864 
+StressMAE c1 alone                                   both 0.922/0.740/0.839 | study 1 0.913/0.643/0.835 | study 2 0.932/0.838/0.843 
+random c (3)                                         both 0.905/0.736/0.831 | study 1 0.872/0.618/0.795 | study 2 0.939/0.854/0.867 
+LR                                                   both 0.924/0.729/0.844 | study 1 0.931/0.628/0.854 | study 2 0.917/0.830/0.835 
+
+##### 17 Dec 04:13 DEV people, architecture 3 d1 (96, 3, 48): linear read-outs. AUROC / macro F1 / balanced accuracy
+logistic regression, 7 channels 5-120 s              both 0.923/0.732/0.836 | study 1 0.926/0.633/0.839 | study 2 0.920/0.830/0.833 
+SM3 d1 plain C0.001                                  both 0.901/0.718/0.821 | study 1 0.904/0.637/0.838 | study 2 0.898/0.798/0.803 
+SM3 d1 plain C0.0001                                 both 0.898/0.702/0.813 | study 1 0.905/0.612/0.825 | study 2 0.892/0.792/0.801 
+SM3 d1 plain two paths alpha0.3                      both 0.921/0.733/0.837 | study 1 0.922/0.638/0.842 | study 2 0.920/0.828/0.831 
+SM3 d1 plain averaged with simple path               both 0.918/0.734/0.835 | study 1 0.920/0.651/0.850 | study 2 0.917/0.818/0.820 
+SM3 d1 pooled C0.001                                 both 0.915/0.734/0.832 | study 1 0.902/0.641/0.833 | study 2 0.927/0.826/0.831 
+SM3 d1 pooled C0.0001                                both 0.917/0.735/0.840 | study 1 0.908/0.640/0.843 | study 2 0.926/0.831/0.837 
+SM3 d1 pooled two paths alpha0.3                     both 0.921/0.731/0.829 | study 1 0.916/0.633/0.827 | study 2 0.925/0.830/0.832 
+SM3 d1 pooled averaged with simple path              both 0.921/0.735/0.837 | study 1 0.917/0.636/0.836 | study 2 0.925/0.833/0.837 
+SM3 random d1 plain C0.001                           both 0.896/0.725/0.805 | study 1 0.873/0.627/0.783 | study 2 0.920/0.823/0.827 
+SM3 random d1 plain C0.0001                          both 0.907/0.723/0.824 | study 1 0.885/0.601/0.794 | study 2 0.928/0.845/0.854 
+SM3 random d1 plain two paths alpha0.3               both 0.927/0.740/0.835 | study 1 0.919/0.643/0.832 | study 2 0.934/0.836/0.838 
+SM3 random d1 plain averaged with simple path        both 0.925/0.741/0.836 | study 1 0.916/0.643/0.830 | study 2 0.935/0.839/0.842 
+SM3 random d1 pooled C0.001                          both 0.903/0.737/0.831 | study 1 0.886/0.632/0.808 | study 2 0.921/0.842/0.854 
+SM3 random d1 pooled C0.0001                         both 0.908/0.727/0.829 | study 1 0.882/0.601/0.789 | study 2 0.933/0.853/0.869 
+SM3 random d1 pooled two paths alpha0.3              both 0.925/0.741/0.836 | study 1 0.916/0.641/0.829 | study 2 0.935/0.841/0.844 
+SM3 random d1 pooled averaged with simple path       both 0.924/0.737/0.837 | study 1 0.916/0.630/0.825 | study 2 0.933/0.844/0.850 
+
+##### 17 Dec 04:37 DEV people, architecture 3 c2 (96, 3, 24): linear read-outs. AUROC / macro F1 / balanced accuracy
+logistic regression, 7 channels 5-120 s              both 0.923/0.732/0.836 | study 1 0.926/0.633/0.839 | study 2 0.920/0.830/0.833 
+SM3 c2 plain C0.001                                  both 0.914/0.730/0.835 | study 1 0.918/0.649/0.858 | study 2 0.910/0.811/0.813 
+SM3 c2 plain C0.0001                                 both 0.908/0.720/0.827 | study 1 0.914/0.635/0.845 | study 2 0.902/0.804/0.809 
+SM3 c2 plain two paths alpha0.3                      both 0.923/0.734/0.837 | study 1 0.922/0.638/0.840 | study 2 0.923/0.830/0.833 
+SM3 c2 plain averaged with simple path               both 0.924/0.738/0.840 | study 1 0.926/0.651/0.854 | study 2 0.922/0.825/0.827 
+SM3 c2 pooled C0.001                                 both 0.924/0.744/0.841 | study 1 0.914/0.647/0.837 | study 2 0.935/0.840/0.845 
+SM3 c2 pooled C0.0001                                both 0.922/0.743/0.845 | study 1 0.913/0.645/0.848 | study 2 0.931/0.841/0.843 
+SM3 c2 pooled two paths alpha0.3                     both 0.923/0.734/0.831 | study 1 0.917/0.632/0.824 | study 2 0.930/0.836/0.838 
+SM3 c2 pooled averaged with simple path              both 0.925/0.738/0.839 | study 1 0.921/0.640/0.838 | study 2 0.928/0.836/0.840 
+SM3 random c2 plain C0.001                           both 0.902/0.723/0.826 | study 1 0.889/0.617/0.810 | study 2 0.916/0.829/0.842 
+SM3 random c2 plain C0.0001                          both 0.906/0.717/0.836 | study 1 0.895/0.601/0.821 | study 2 0.917/0.833/0.850 
+SM3 random c2 plain two paths alpha0.3               both 0.923/0.736/0.837 | study 1 0.916/0.637/0.834 | study 2 0.931/0.835/0.839 
+SM3 random c2 plain averaged with simple path        both 0.923/0.736/0.842 | study 1 0.918/0.634/0.841 | study 2 0.929/0.838/0.844 
+SM3 random c2 pooled C0.001                          both 0.902/0.722/0.830 | study 1 0.885/0.606/0.805 | study 2 0.919/0.838/0.855 
+SM3 random c2 pooled C0.0001                         both 0.906/0.712/0.828 | study 1 0.887/0.581/0.794 | study 2 0.924/0.843/0.862 
+SM3 random c2 pooled two paths alpha0.3              both 0.922/0.734/0.836 | study 1 0.913/0.632/0.830 | study 2 0.932/0.835/0.841 
+SM3 random c2 pooled averaged with simple path       both 0.922/0.735/0.841 | study 1 0.914/0.629/0.834 | study 2 0.930/0.840/0.849 
+
+##### 17 Dec 04:39 DEV people, final candidates, each also with the same smoothing (stay 0.9). AUROC / macro F1 / balanced accuracy
+StressMAE c1+c2                                      both 0.924/0.741/0.839 | study 1 0.913/0.642/0.835 | study 2 0.934/0.840/0.844 
+StressMAE c1+c2 smoothed                             both 0.923/0.744/0.838 | study 1 0.909/0.646/0.829 | study 2 0.937/0.842/0.847 
+StressMAE b1+c1+c2                                   both 0.924/0.750/0.844 | study 1 0.904/0.652/0.842 | study 2 0.944/0.848/0.847 
+StressMAE b1+c1+c2 smoothed                          both 0.923/0.752/0.844 | study 1 0.900/0.647/0.832 | study 2 0.946/0.858/0.857 
+StressMAE b1+c1+c2 + simple path                     both 0.928/0.752/0.853 | study 1 0.917/0.656/0.858 | study 2 0.940/0.847/0.848 
+StressMAE b1+c1+c2 + simple path smoothed            both 0.927/0.752/0.851 | study 1 0.913/0.649/0.846 | study 2 0.941/0.856/0.856 
+StressMAE (b1+c1+c2)/3 half, simple path half        both 0.928/0.748/0.853 | study 1 0.923/0.650/0.860 | study 2 0.932/0.846/0.846 
+StressMAE (b1+c1+c2)/3 half, simple path half smoothed both 0.927/0.750/0.853 | study 1 0.918/0.647/0.852 | study 2 0.935/0.853/0.854 
+no pre-training b+c+c                                both 0.907/0.740/0.835 | study 1 0.867/0.617/0.796 | study 2 0.946/0.863/0.874 
+no pre-training b+c+c smoothed                       both 0.906/0.737/0.832 | study 1 0.864/0.612/0.789 | study 2 0.947/0.862/0.875 
+no pre-training b+c+c + simple path                  both 0.922/0.746/0.850 | study 1 0.898/0.630/0.828 | study 2 0.946/0.862/0.872 
+no pre-training b+c+c + simple path smoothed         both 0.919/0.744/0.847 | study 1 0.891/0.624/0.819 | study 2 0.947/0.864/0.875 
+no pre-training half, simple path half               both 0.928/0.746/0.852 | study 1 0.916/0.641/0.848 | study 2 0.940/0.850/0.856 
+no pre-training half, simple path half smoothed      both 0.927/0.747/0.852 | study 1 0.911/0.639/0.842 | study 2 0.942/0.854/0.862 
+logistic regression                                  both 0.924/0.729/0.844 | study 1 0.931/0.628/0.854 | study 2 0.917/0.830/0.835 
+logistic regression smoothed                         both 0.924/0.736/0.847 | study 1 0.927/0.631/0.849 | study 2 0.921/0.841/0.845 
+forest                                               both 0.908/0.723/0.827 | study 1 0.882/0.601/0.799 | study 2 0.933/0.844/0.855 
+forest smoothed                                      both 0.911/0.728/0.832 | study 1 0.882/0.605/0.801 | study 2 0.940/0.851/0.864 

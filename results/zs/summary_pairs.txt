@@ -1,0 +1,19 @@
+pair                             file tag   published study          score    averaging         paper    ours
+WESAD -> Stress-Predict          W>SP 60    TimePatch-SSL            auroc    all_windows       0.864   0.819  lower
+WESAD -> Stress-Predict          W>SP 30    TimePatch-SSL            auroc    all_windows       0.732   0.813  higher
+Stress-Predict -> WESAD          SP>W 60    TimePatch-SSL            auroc    all_windows       0.944   0.973  higher
+Stress-Predict -> WESAD          SP>W 30    TimePatch-SSL            auroc    all_windows       0.829   0.973  higher
+WESAD -> Stress-Predict          W>SP Kwon  Kwon et al.              auroc    all_windows       0.564   0.750  higher
+Stress-Predict -> WESAD          SP>W Kwon  Kwon et al.              auroc    all_windows       0.897   0.994  higher
+WESAD -> Campanella              W>C        Calza-Metre and Borzi    macro_f1 mean_per_person   0.768   0.448  lower
+Campanella -> WESAD              C>W        Calza-Metre and Borzi    macro_f1 mean_per_person   0.719   0.778  higher
+WESAD -> AffectiveROAD           W>A left   Calza-Metre and Borzi    macro_f1 mean_per_person   0.591   0.521  lower
+Campanella -> AffectiveROAD      C>A left   Calza-Metre and Borzi    macro_f1 mean_per_person   0.668   0.563  lower
+AffectiveROAD -> WESAD           A>W left   Calza-Metre and Borzi    macro_f1 mean_per_person   0.459   0.420  lower
+AffectiveROAD -> Campanella      A>C left   Calza-Metre and Borzi    macro_f1 mean_per_person   0.604   0.507  lower
+WESAD -> exam                    W>E        Behradfar et al.         auroc    all_windows       0.760   0.420  lower
+WESAD -> SWELL-KW                W>S        Prajod and Andre 2022    macro_f1 mean_per_person   0.535   0.376  lower
+WESAD -> SWELL-KW                W>S 15     Badici                   auroc    mean_per_person   0.518   0.384  lower
+SWELL-KW -> WESAD                S>W        Prajod and Andre 2022    macro_f1 mean_per_person   0.581   0.214  lower
+
+StressMAE higher than the published value in 6 of 16 comparisons.

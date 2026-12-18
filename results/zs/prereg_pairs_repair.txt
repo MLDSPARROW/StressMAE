@@ -1,0 +1,21 @@
+REPAIR of pairs 9-12 (AffectiveROAD), written 17 Dec 2026 BEFORE any score with the corrected labels was computed. The first scores of these pairs ARE known.
+
+What was wrong: the first run used the RIGHT wrist and only the rated driving part (811 min). The published paper (Calza-Metre thesis, p. 83 and Table 3.1)
+gives the label "baseline" to ALL samples that are not rated above 0.75, and its table has 5 693 652 rows at 64 Hz (1483 min).
+How we know: number of pulse samples, LEFT wrist, whole recordings: 5 694 304 (difference 0.01 %); right wrist: 5 743 705; our first labels: 811 min.
+The other sets agree already: Campanella 1080.98 min, thesis 1080.73 min. No score was used to find or check this.
+How it was found: while looking for the reasons of the losses, after the first scores. So this is a second look at AffectiveROAD and must be called that.
+
+New data: left wrist, whole recording, rating > 0.75 = stress, everything else = no stress. Drive 2 = two files, joined, labels placed by the clock.
+Method: UNCHANGED (zp_test.py, same encoders, same read-outs, threshold 0.5, 45 s windows, step 11.25 s, 70 % purity). Run once: W>A, C>A, A>W, A>C.
+Main score: mean per person macro F1, as before. Stress-class F1 is always shown next to it, because the numbers in the paper's table behave like
+stress-class F1 (cells of exactly 0.0000; checked by two independent readers).
+Reporting: the first scores (0.535, 0.490, 0.878, 0.479) stay in the files and are told to the reader; the corrected ones are used for the comparison,
+whatever they are, higher or lower. Campanella and WESAD pairs are not touched.
+bc859a6278b13ffb04ef40a2be41b336e6f57f3da0c889bfebb553d7d6d56e67 *zp_test.py
+6b975e8fce3ccb7c2846d9f0ffd113c58409fa8cfe09cee613f040de07bb1012 *zp2_repair.py
+f6b4d52216a5f79f9e1d067a981a2dcfb5d8ae72582443c8a585f478091523b4 *zp2_labels.py
+3e2709cbc599586a2f3fa4673560eb51fcc521e774d386fee31379f74923da5a *zp2_data.py
+1744abfc58cdc1e422daaecab050b95bf73a674d226d05c0ad1391fc39e423ae *zp_labels.py
+9634dd27a7f7f6db75e78488f08b57dde90c695ac2dd0dd75ad2678b3a08193e *zp_data.py
+Thu Dec 17 14:11:30 AUSEDT 2026

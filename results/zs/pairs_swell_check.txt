@@ -1,0 +1,8 @@
+17 Dec 2026. SWELL-KW pairs, run once with the locked recipe (log: pairs_swell_log.txt). All three are BELOW chance and below the papers.
+ W>S  60 s macro F1 per person 0.376 (Prajod 2022 0.535)   W>S 15 s AUROC per person 0.384 (Badici 0.518)   S>W 60 s macro F1 per person 0.214 (Prajod 2022 0.581)
+Because they are so low, labels and signals were checked against the dataset authors' own table (zn_swell.py, no model used):
+ - session c1 is always the neutral condition, c2/c3 are interruption or time pressure. Our labels are right.
+ - authors' heart rate: neutral 76.3, interruption 73.1, time pressure 72.4. Ours per session 80.5 / 75.7 / 70.2 (one person has no usable heart signal in session 3). Heart rate is HIGHER in the calm session, the opposite of WESAD.
+ - authors' skin level: neutral 200, interruption 249, time pressure 242.
+Nothing is broken, nothing was repaired, the scores stand.
+Order problem of this dataset: the calm session is always first, so "time in the recording only" gives AUROC 1.000 per person.
