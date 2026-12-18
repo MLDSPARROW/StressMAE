@@ -112,6 +112,7 @@ unchanged):
 |---|---|
 | `results/zs/prereg_zero_shot.txt`, `results/zs/prereg_zero_shot_final.txt` | trained on WESAD, tested once on 154 POPANE recordings of 152 people |
 | `results/zs/prereg_pairs.txt`, `results/zs/prereg_pairs_repair.txt` | the 16 dataset-to-dataset comparisons with published results |
+| `results/zs/prereg_pairs_new.txt` | one more comparison (PhysioNet stress sessions -> WESAD, Abu Owida et al. 2026), added 18 Dec 2026 |
 
 ### Data (not included)
 
@@ -119,7 +120,8 @@ Download each dataset from its authors and place it in `data_new/` with the fold
 `popane` (POPANE, Behnke et al. 2022, CC BY 4.0), `stress_predict` (Stress-Predict, Iqbal et al. 2022), `timepatch`
 (test windows shared by the TimePatch-SSL authors), `campanella` (Campanella et al. 2023), `affective_road` (AffectiveROAD,
 El Haouij et al. 2018), `exam_stress` (Wearable Exam Stress Dataset, PhysioNet) and `swell` (SWELL-KW, Koldijk et al. 2014,
-DANS doi 10.17026/dans-x55-69zp, fetched by `swell_fetch.py`). WESAD (chest and wrist) is read from `WESAD_DIR` as above.
+DANS doi 10.17026/dans-x55-69zp, fetched by `swell_fetch.py`) and `physio_stress/d.zip` (Wearable Device Dataset from Induced
+Stress and Structured Exercise Sessions, Hongn et al., PhysioNet). WESAD (chest and wrist) is read from `WESAD_DIR` as above.
 The person split of POPANE is included (`data_new/popane/people.json`).
 
 ### Commands
@@ -139,6 +141,7 @@ python zp2_data.py affleft                         # AffectiveROAD, left wrist, 
 python zp_pretrain.py p1 && python zp_pretrain.py p2 && python zp_pretrain.py p3   # pre-trained on POPANE only
 python zp_test.py run "W>SP 60" "W>SP 30" "SP>W 60" "SP>W 30" ...                 # every pair once
 python zp2_repair.py data && python zp2_repair.py run                             # the four AffectiveROAD pairs
+python zp2_data.py physio && python zp4_new.py data && python zp4_new.py run   # PhysioNet -> WESAD (Abu Owida et al.)
 python zs_pairs_summary.py                         # results/zs/summary_pairs.txt
 ```
 
@@ -149,7 +152,7 @@ python zs_pairs_summary.py                         # results/zs/summary_pairs.tx
 | `zs.py`, `zs3_data.py`, `zs3.py`, `zs4.py`, `zs3_wide.py` | windows and inputs, the two encoder designs, read-outs |
 | `zs_final.py`, `pop_prepare.py` | the POPANE test and the POPANE preparation |
 | `zp_data.py`, `zp2_data.py`, `zp_labels.py`, `zp2_labels.py` | signals and labels of the other datasets, copied from the compared papers |
-| `zp_pretrain.py`, `zp_test.py`, `zp2_repair.py`, `zs_pairs_summary.py` | encoders for the pairs, the pair tests, the summary |
+| `zp_pretrain.py`, `zp_test.py`, `zp2_repair.py`, `zp4_new.py`, `zs_pairs_summary.py` | encoders for the pairs, the pair tests, the summary |
 | `zp_qc.py`, `zp_qc2.py`, `zp_qc_det.py` | choice of the wrist pulse-peak finder by agreement with the chest ECG heart rate (no stress labels) |
 | `zp_why.py`, `zn_swell.py` | checks done after the tests (mean signals per class; SWELL-KW labels against the authors' table) |
 | `swell_fetch.py`, `swell_fetch_b.py`, `swell_chain.py` | download and conversion of SWELL-KW |

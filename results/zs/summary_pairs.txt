@@ -15,5 +15,6 @@ WESAD -> exam                    W>E        Behradfar et al.         auroc    al
 WESAD -> SWELL-KW                W>S        Prajod and Andre 2022    macro_f1 mean_per_person   0.535   0.376  lower
 WESAD -> SWELL-KW                W>S 15     Badici                   auroc    mean_per_person   0.518   0.384  lower
 SWELL-KW -> WESAD                S>W        Prajod and Andre 2022    macro_f1 mean_per_person   0.581   0.214  lower
+PhysioNet (Hongn) -> WESAD       N>W Abu    Abu Owida et al.         auroc    mean_per_person   0.923   0.997  higher
 
-StressMAE higher than the published value in 6 of 16 comparisons.
+StressMAE higher than the published value in 7 of 17 comparisons.

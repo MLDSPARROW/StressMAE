@@ -1,0 +1,8 @@
+
+N>W Abu: 35 people -> 15 people, 2887 windows (53 s)
+  StressMAE (main)                   all windows: AUROC 0.997 macro F1 0.942 stress F1 0.912 bal.acc 0.972 | per person: AUROC 0.997 macro F1 0.946
+  StressMAE, pre-trained part only   all windows: AUROC 0.995 macro F1 0.931 stress F1 0.896 bal.acc 0.967 | per person: AUROC 0.995 macro F1 0.936
+  no pre-training (main)             all windows: AUROC 0.998 macro F1 0.941 stress F1 0.912 bal.acc 0.972 | per person: AUROC 0.997 macro F1 0.945
+  logistic regression                all windows: AUROC 0.996 macro F1 0.952 stress F1 0.927 bal.acc 0.971 | per person: AUROC 0.995 macro F1 0.954
+  random forest                      all windows: AUROC 0.993 macro F1 0.949 stress F1 0.921 bal.acc 0.953 | per person: AUROC 0.992 macro F1 0.949
+  time in recording only             all windows: AUROC 0.654 macro F1 0.581 stress F1 0.409 bal.acc 0.612 | per person: AUROC 0.683 macro F1 0.582

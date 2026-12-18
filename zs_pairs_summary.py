@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Summary of the 16 dataset-to-dataset zero-shot comparisons of Section 5.4 (rules: results/zs/prereg_pairs.txt and
-results/zs/prereg_pairs_repair.txt). Reads results/zs/pairs/*.json, writes results/zs/summary_pairs.txt.
+"""Summary of the 17 dataset-to-dataset zero-shot comparisons of Section 5.4 (rules: results/zs/prereg_pairs.txt and
+results/zs/prereg_pairs_repair.txt, results/zs/prereg_pairs_new.txt). Reads results/zs/pairs/*.json, writes results/zs/summary_pairs.txt.
 The four AffectiveROAD pairs use the corrected runs (*_left.json, left wrist, whole recording, as in the published thesis);
 the first runs (right wrist, drive only) are kept in the same folder but are not used.
   python zs_pairs_summary.py"""
@@ -24,8 +24,9 @@ PAIRS = [
     ("W_to_S", "Prajod and Andre 2022", 0.535, "macro_f1", "mean_per_person"),
     ("W_to_S_15", "Badici", 0.518, "auroc", "mean_per_person"),
     ("S_to_W", "Prajod and Andre 2022", 0.581, "macro_f1", "mean_per_person"),
+    ("N_to_W_Abu", "Abu Owida et al.", 0.923, "auroc", "mean_per_person"),   # added 18 Dec 2026, rule prereg_pairs_new.txt
 ]
-NAMES = {"W": "WESAD", "SP": "Stress-Predict", "C": "Campanella", "A": "AffectiveROAD", "E": "exam", "S": "SWELL-KW"}
+NAMES = {"N": "PhysioNet (Hongn)", "W": "WESAD", "SP": "Stress-Predict", "C": "Campanella", "A": "AffectiveROAD", "E": "exam", "S": "SWELL-KW"}
 rows, higher = [], 0
 for f, paper, pub, score, avg in PAIRS:
     d = json.load(open(f"results/zs/pairs/{f}.json"))

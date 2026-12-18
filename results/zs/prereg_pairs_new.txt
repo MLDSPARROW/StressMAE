@@ -1,0 +1,38 @@
+RULE for one more dataset-to-dataset comparison, written 18 Dec 2026 BEFORE this pair was scored with these labels and windows.
+
+Pair 17: PhysioNet wearable stress data (Hongn et al., STRESS sessions) -> WESAD wrist.
+Published: Abu Owida et al., Sensors 2026, 26, 7340 (code: github.com/MohannadBanat/exercise-stress-misclassification, read only).
+ - their pre-specified one-time WESAD test: AUROC 0.40 (selected detector) and 0.51 (reference detector);
+ - their post hoc physiology-only detector (trained on the stress-session windows of all 36 participants): AUROC 0.923
+   (log_WESAD_diag.txt, D3). We compare with the BEST value, 0.923, although the authors call it post hoc.
+ - score: AUROC per participant, mean over the 15 WESAD participants (their wesad_eval); all windows together is also reported.
+Test windows, copied from their code (prep_wesad.py, wesad_features.py, features.py): label runs of at least 60 s of baseline,
+TSST, amusement and both meditations; 30 s windows with a 15 s step from the start of each block; TSST = stress, all others = rest.
+Our count: 2887 windows, 644 TSST, 15 people = their count (2887, 644).
+Training labels: the stress-session blocks marked by the dataset authors (zp2_labels.physio): tasks = stress, baseline and the
+rests = no stress; same block mapping as their segment index. f07 is left out (pulse sensor covered), so 35 people, not 36.
+Model: version 1, unchanged (zp_test.run: p1, p2, p3 + linear path, read-outs on the source labels only, threshold 0.5).
+Run ONCE. Reported whatever the result. "Higher" only if the mean per-person AUROC is above 0.923.
+
+Known weak points, written before the run:
+(a) This dataset pair was one of the six development pairs of the later versions (dev2_log.txt, dev4_out.txt, dev5_tune_eval.txt),
+    with other WESAD labels (no meditation, other windows). The score of version 1 on that development pair was seen there
+    (macro F1 about 0.95), so this comparison was chosen knowing that version 1 does well on this pair. Version 1 itself was
+    fixed before the PhysioNet data were downloaded and was never changed on them.
+(b) Their 0.923 is a post hoc diagnostic in their paper; their pre-specified result is 0.40 / 0.51.
+(c) Their WESAD features are calibrated with each person's WESAD baseline; ours are standardized over the person's whole
+    unlabelled recording.
+
+SHA-256
+fe79296014f8014f8a1decc793e486c7a87f4491360fe71ce0f5a163c70ea53a *zp4_new.py
+bc859a6278b13ffb04ef40a2be41b336e6f57f3da0c889bfebb553d7d6d56e67 *zp_test.py
+1744abfc58cdc1e422daaecab050b95bf73a674d226d05c0ad1391fc39e423ae *zp_labels.py
+f6b4d52216a5f79f9e1d067a981a2dcfb5d8ae72582443c8a585f478091523b4 *zp2_labels.py
+9634dd27a7f7f6db75e78488f08b57dde90c695ac2dd0dd75ad2678b3a08193e *zp_data.py
+d383eb679956b647e52f8f327c9c32e981f84debfb1d965e0b32ddc5eccd9674 *zs3.py
+1e7afb028f7e55bbeaf9c21c0b39df58ffd7e665f5fe7c8ec0a4740a396b6521 *zs4.py
+409674af23a51d92e074fb47fb3755e15e3bbbed88122b347930f02ecb7db713 *zs3_wide.py
+Fri Dec 18 23:36:10 AUSEDT 2026
+
+RESULT (Fri Dec 18 23:37:47 AUSEDT 2026), run once: StressMAE (main) mean per-person AUROC 0.997 (all windows 0.997) against 0.923 published = higher.
+Same run: no pre-training 0.997, logistic regression 0.995, random forest 0.992, pre-trained part only 0.995, time only 0.683.
